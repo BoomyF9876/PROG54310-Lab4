@@ -2,11 +2,6 @@
 #include "WindowController.h"
 #include "ToolWindow.h"
 
-void key_callback(GLFWwindow* window, int key, int scancode, int action, int mods)
-{
-    GameController* gameController = (GameController*)glfwGetWindowUserPointer(window);
-}
-
 void GameController::Initialize()
 {
     GLFWwindow* window = WindowController::GetInstance().GetWindow();
@@ -29,8 +24,6 @@ void GameController::RunGame()
     mesh->Create(shader);
 
     GLFWwindow* window = WindowController::GetInstance().GetWindow();
-    glfwSetWindowUserPointer(window, this);
-    glfwSetKeyCallback(window, key_callback);
     do {
         mesh->MoveTexture(-0.003f, -0.003f);
 

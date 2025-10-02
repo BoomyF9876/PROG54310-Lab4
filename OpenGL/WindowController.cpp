@@ -35,5 +35,4 @@ void WindowController::NewWindow()
 	M_ASSERT((window != nullptr), "Failed");
 	glfwMakeContextCurrent(window);
 
-
 }
