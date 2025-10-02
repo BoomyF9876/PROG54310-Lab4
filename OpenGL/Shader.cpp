@@ -14,6 +14,7 @@ void Shader::LoadAttributes()
     attrColors = glGetAttribLocation(programID, "colors");
     attrWVP = glGetUniformLocation(programID, "WVP");
     attrTexCoords = glGetAttribLocation(programID, "texCoords");
+    attrTexTranslation = glGetAttribLocation(programID, "texTranslation");
     attrTexSampler1 = glGetUniformLocation(programID, "texSampler1");
     attrTexSampler2 = glGetUniformLocation(programID, "texSampler2");
 }

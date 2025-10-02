@@ -12,6 +12,7 @@ class Shader
 	GLuint attrWVP = 0;
 	GLuint attrColors = 0;
 	GLuint attrTexCoords = 0;
+	GLuint attrTexTranslation = 0;
 	GLuint attrTexSampler1 = 0;
 	GLuint attrTexSampler2 = 0;
 
@@ -27,6 +28,7 @@ public:
 	GLuint GetAttrWVP() { return attrWVP; }
 	GLuint GetAttrColors() { return attrColors; }
 	GLuint GetAttrTexCoords() { return attrTexCoords; }
+	GLuint GetAttrTexTranslation() { return attrTexTranslation; }
 	GLuint GetTexSampler1() { return attrTexSampler1; }
 	GLuint GetTexSampler2() { return attrTexSampler2; }
 

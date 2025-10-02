@@ -11,7 +11,7 @@
 class GameController
 {
 public:
-	GameController();
+	GameController() = default;
 	~GameController() = default;
 
 	void Initialize();

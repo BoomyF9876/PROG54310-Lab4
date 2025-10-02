@@ -15,6 +15,7 @@ public:
 	void Create(Shader* _shader);
 	void Render(glm::mat4 _wvp);
 	void RotateWorld(float _angle, glm::vec3 axis);
+	void MoveTexture(float _dx, float _dy);
 
 private:
 	Shader* shader = nullptr;
@@ -25,6 +26,7 @@ private:
 	std::vector<GLfloat> vertexData;
 	std::vector<GLubyte> indexData;
 	glm::mat4 world = glm::mat4(1);
+	glm::vec2 texTranslation = glm::vec2(0.0);
 };
 
 #endif

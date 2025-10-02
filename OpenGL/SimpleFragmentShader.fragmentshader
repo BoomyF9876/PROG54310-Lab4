@@ -2,6 +2,8 @@
 
 in vec3 retColor;
 in vec2 retTexCoord;
+in vec2 retTexTranslation;
+
 out vec4 FragColor;
 
 uniform sampler2D texSampler1;
@@ -9,7 +11,5 @@ uniform sampler2D texSampler2;
 
 void main()
 {
-	// FragColor = texture(texSampler, retTexCoord) * vec4(retColor, 1.0f);
-
-	FragColor = mix(texture(texSampler1, retTexCoord), texture(texSampler2, retTexCoord), 0.5) * vec4(retColor, 1.0f);
+	FragColor = mix(texture(texSampler1, retTexCoord + retTexTranslation), texture(texSampler2, retTexCoord + retTexTranslation), 0.5) * vec4(retColor, 1.0f);
 }

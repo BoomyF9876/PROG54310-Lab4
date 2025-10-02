@@ -7,10 +7,6 @@ void key_callback(GLFWwindow* window, int key, int scancode, int action, int mod
     GameController* gameController = (GameController*)glfwGetWindowUserPointer(window);
 }
 
-GameController::GameController()
-{
-}
-
 void GameController::Initialize()
 {
     GLFWwindow* window = WindowController::GetInstance().GetWindow();
@@ -35,26 +31,25 @@ void GameController::RunGame()
     GLFWwindow* window = WindowController::GetInstance().GetWindow();
     glfwSetWindowUserPointer(window, this);
     glfwSetKeyCallback(window, key_callback);
-    glm::vec3 scale;
     do {
+        mesh->MoveTexture(-0.003f, -0.003f);
+
         if (glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS)
         {
-            mesh->RotateWorld(0.01f, {0,0,1});
+            mesh->MoveTexture(0, -0.01f);
         }
         if (glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS)
         {
-            mesh->RotateWorld(-0.01f, { 1,0,0 });
+            mesh->MoveTexture(0.01f, 0);
         }
         if (glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS)
         {
-            mesh->RotateWorld(-0.01f, { 0,0,1 });
+            mesh->MoveTexture(0, 0.01f);
         }
         if (glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS)
         {
-            mesh->RotateWorld(0.01f, { 1,0,0 });
+            mesh->MoveTexture(-0.01f, 0);
         }
-
-        //scale = glm::vec3(sin(glfwGetTime() * 3.14) * 1.005 + 1);
 
         System::Windows::Forms::Application::DoEvents();
 
@@ -67,7 +62,7 @@ void GameController::RunGame()
     } while (
         glfwGetKey(window, GLFW_KEY_ESCAPE) != GLFW_PRESS &&
         glfwWindowShouldClose(window) == 0
-        );
+    );
 
     delete mesh;
     delete shader;
