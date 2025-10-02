@@ -4,54 +4,11 @@
 
 void key_callback(GLFWwindow* window, int key, int scancode, int action, int mods)
 {
-    GameController* gameController = (GameController*)glfwGetWindowUserPointer(window);    
-    if (key == GLFW_KEY_V && action == GLFW_PRESS)
-    {
-        WindowController::GetInstance().ResizeWindow(*gameController->resIt);
-        gameController->MoveResIterator();
-    }
-    if (key == GLFW_KEY_C && action == GLFW_PRESS)
-    {
-        gameController->camera = new Camera(*gameController->camIt);
-        gameController->MoveCamIterator();
-    }
+    GameController* gameController = (GameController*)glfwGetWindowUserPointer(window);
 }
 
 GameController::GameController()
 {
-    resOptions = {
-        Resolution(640, 200),
-        Resolution(1280, 384),
-        Resolution(1280, 768)
-    };
-    resIt = resOptions.begin();
-
-    camOptions = {
-        Camera(WindowController::GetInstance().GetResolution(), {200, 200, 2}, {0, 0, 0}, {1, 1, 0}),
-        Camera(WindowController::GetInstance().GetResolution(), {200, 200, 2}, {0, 0, 0}, {0, 1, 1}),
-        Camera(WindowController::GetInstance().GetResolution(), {200, 200, 2}, {0, 0, 0}, {0, 1, 0})
-    };
-    camIt = camOptions.begin();
-}
-
-void GameController::MoveResIterator()
-{
-    if (resIt != resOptions.end() - 1) {
-        resIt++;
-    }
-    else {
-        resIt = resOptions.begin();
-    }
-}
-
-void GameController::MoveCamIterator()
-{
-    if (camIt != camOptions.end() - 1) {
-        camIt++;
-    }
-    else {
-        camIt = camOptions.begin();
-    }
 }
 
 void GameController::Initialize()

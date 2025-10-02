@@ -18,10 +18,12 @@
 #include <GL/glew.h>
 #include <GLFW/glfw3.h>
 #include <glm/glm.hpp>
+#include <glm/ext.hpp>
 #include <glm/gtx/string_cast.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 
 #include "Resolution.h"
 
+#define GLM_ENABLE_EXPERIMENTAL
 
 #endif // !_STANDARDINCLUDES_H_
