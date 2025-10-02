@@ -15,6 +15,7 @@
 	if(!_cond) { OutputDebugStringA(_msg); std::abort(); glfwTerminate(); }
 #endif
 
+#define GLM_ENABLE_EXPERIMENTAL
 #include <GL/glew.h>
 #include <GLFW/glfw3.h>
 #include <glm/glm.hpp>
@@ -24,6 +25,4 @@
 
 #include "Resolution.h"
 
-#define GLM_ENABLE_EXPERIMENTAL
-
-#endif // !_STANDARDINCLUDES_H_
+#endif

@@ -88,6 +88,7 @@ void Mesh::Render(glm::mat4 _wvp)
     glUniform1i(shader->GetTexSampler2(), 1);
 
     glDrawElements(GL_TRIANGLES, indexData.size(), GL_UNSIGNED_BYTE, (void*)0);
+
     glDisableVertexAttribArray(shader->GetAttrVertices());
     glDisableVertexAttribArray(shader->GetAttrColors());
     glDisableVertexAttribArray(shader->GetAttrTexCoords());
